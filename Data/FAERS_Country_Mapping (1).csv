@@ -1,0 +1,163 @@
+﻿CountryCode,CountryName,SourceRowCount,GeographyType
+US,United States,317456,Country / geographic code
+CA,Canada,54616,Country / geographic code
+JP,Japan,25287,Country / geographic code
+DE,Germany,16414,Country / geographic code
+FR,France,15803,Country / geographic code
+GB,United Kingdom,15465,Country / geographic code
+Unknown,Unknown,9408,Unknown
+IT,Italy,8408,Country / geographic code
+BR,Brazil,6645,Country / geographic code
+EU,European Union,6113,Region (not a country)
+ES,Spain,5098,Country / geographic code
+AU,Australia,4609,Country / geographic code
+CO,Colombia,3548,Country / geographic code
+NL,Netherlands,2963,Country / geographic code
+PT,Portugal,2121,Country / geographic code
+CN,China,2101,Country / geographic code
+PL,Poland,1989,Country / geographic code
+IN,India,1924,Country / geographic code
+BE,Belgium,1701,Country / geographic code
+KR,South Korea,1538,Country / geographic code
+TR,Turkey,1499,Country / geographic code
+DK,Denmark,1475,Country / geographic code
+AR,Argentina,1469,Country / geographic code
+SE,Sweden,1310,Country / geographic code
+CH,Switzerland,1268,Country / geographic code
+AT,Austria,1253,Country / geographic code
+GR,Greece,1146,Country / geographic code
+IL,Israel,1113,Country / geographic code
+CZ,Czech Republic,1079,Country / geographic code
+IE,Ireland,935,Country / geographic code
+MX,Mexico,904,Country / geographic code
+ZA,South Africa,882,Country / geographic code
+TW,Taiwan,747,Country / geographic code
+PR,Puerto Rico,659,Territory/area
+NO,Norway,657,Country / geographic code
+HU,Hungary,597,Country / geographic code
+RU,Russia,570,Country / geographic code
+RO,Romania,535,Country / geographic code
+FI,Finland,509,Country / geographic code
+CL,Chile,402,Country / geographic code
+VN,Vietnam,323,Country / geographic code
+SK,Slovakia,310,Country / geographic code
+TH,Thailand,294,Country / geographic code
+EG,Egypt,277,Country / geographic code
+NZ,New Zealand,272,Country / geographic code
+VE,Venezuela,255,Country / geographic code
+BG,Bulgaria,222,Country / geographic code
+HR,Croatia,216,Country / geographic code
+MY,Malaysia,184,Country / geographic code
+LB,Lebanon,180,Country / geographic code
+SG,Singapore,180,Country / geographic code
+SI,Slovenia,179,Country / geographic code
+PA,Panama,177,Country / geographic code
+PH,Philippines,174,Country / geographic code
+PE,Peru,164,Country / geographic code
+CR,Costa Rica,161,Country / geographic code
+HK,Hong Kong,125,Territory/area
+PK,Pakistan,117,Country / geographic code
+IR,Iran,111,Country / geographic code
+SA,Saudi Arabia,108,Country / geographic code
+GT,Guatemala,98,Country / geographic code
+ID,Indonesia,93,Country / geographic code
+TN,Tunisia,89,Country / geographic code
+RS,Serbia,86,Country / geographic code
+EC,Ecuador,85,Country / geographic code
+UG,Uganda,83,Country / geographic code
+DO,Dominican Republic,82,Country / geographic code
+LT,Lithuania,82,Country / geographic code
+UA,Ukraine,61,Country / geographic code
+UY,Uruguay,59,Country / geographic code
+AE,United Arab Emirates,58,Country / geographic code
+KW,Kuwait,51,Country / geographic code
+BW,Botswana,41,Country / geographic code
+MA,Morocco,39,Country / geographic code
+OM,Oman,36,Country / geographic code
+HN,Honduras,35,Country / geographic code
+CY,Cyprus,34,Country / geographic code
+DZ,Algeria,31,Country / geographic code
+IQ,Iraq,31,Country / geographic code
+IS,Iceland,26,Country / geographic code
+LU,Luxembourg,26,Country / geographic code
+KE,Kenya,24,Country / geographic code
+EE,Estonia,23,Country / geographic code
+GE,Georgia,22,Country / geographic code
+LV,Latvia,22,Country / geographic code
+NP,Nepal,22,Country / geographic code
+QA,Qatar,22,Country / geographic code
+BD,Bangladesh,21,Country / geographic code
+BY,Belarus,20,Country / geographic code
+JO,Jordan,19,Country / geographic code
+MW,Malawi,19,Country / geographic code
+NG,Nigeria,19,Country / geographic code
+LK,Sri Lanka,16,Country / geographic code
+KZ,Kazakhstan,15,Country / geographic code
+MT,Malta,15,Country / geographic code
+SV,El Salvador,14,Country / geographic code
+ZW,Zimbabwe,14,Country / geographic code
+JM,Jamaica,13,Country / geographic code
+AM,Armenia,9,Country / geographic code
+KH,Cambodia,8,Country / geographic code
+MM,Myanmar (Burma),8,Country / geographic code
+PY,Paraguay,8,Country / geographic code
+TD,Chad,8,Country / geographic code
+CD,Congo - Kinshasa,7,Country / geographic code
+ME,Montenegro,7,Country / geographic code
+LS,Lesotho,6,Country / geographic code
+TZ,Tanzania,6,Country / geographic code
+BA,Bosnia & Herzegovina,5,Country / geographic code
+BH,Bahrain,5,Country / geographic code
+BO,Bolivia,5,Country / geographic code
+CM,Cameroon,5,Country / geographic code
+ET,Ethiopia,5,Country / geographic code
+GH,Ghana,5,Country / geographic code
+HT,Haiti,5,Country / geographic code
+KP,North Korea,5,Country / geographic code
+MK,North Macedonia,5,Country / geographic code
+AL,Albania,4,Country / geographic code
+BS,Bahamas,4,Country / geographic code
+CU,Cuba,4,Country / geographic code
+MN,Mongolia,4,Country / geographic code
+NI,Nicaragua,4,Country / geographic code
+RE,Réunion,4,Territory/area
+SR,Suriname,4,Country / geographic code
+BF,Burkina Faso,3,Country / geographic code
+CI,Côte d’Ivoire,3,Country / geographic code
+DM,Dominica,3,Country / geographic code
+ER,Eritrea,3,Country / geographic code
+FJ,Fiji,3,Country / geographic code
+KG,Kyrgyzstan,3,Country / geographic code
+MC,Monaco,3,Country / geographic code
+ML,Mali,3,Country / geographic code
+SN,Senegal,3,Country / geographic code
+TT,Trinidad & Tobago,3,Country / geographic code
+AD,Andorra,2,Country / geographic code
+AF,Afghanistan,2,Country / geographic code
+FO,Faroe Islands,2,Territory/area
+GD,Grenada,2,Country / geographic code
+MD,Moldova,2,Country / geographic code
+MU,Mauritius,2,Country / geographic code
+SD,Sudan,2,Country / geographic code
+SY,Syria,2,Country / geographic code
+UZ,Uzbekistan,2,Country / geographic code
+VI,U.S. Virgin Islands,2,Territory/area
+AO,Angola,1,Country / geographic code
+AZ,Azerbaijan,1,Country / geographic code
+BB,Barbados,1,Country / geographic code
+BN,Brunei,1,Country / geographic code
+GI,Gibraltar,1,Territory/area
+GN,Guinea,1,Country / geographic code
+KY,Cayman Islands,1,Territory/area
+LC,St. Lucia,1,Country / geographic code
+MZ,Mozambique,1,Country / geographic code
+NC,New Caledonia,1,Territory/area
+PF,French Polynesia,1,Territory/area
+PG,Papua New Guinea,1,Country / geographic code
+RW,Rwanda,1,Country / geographic code
+SB,Solomon Islands,1,Country / geographic code
+SC,Seychelles,1,Country / geographic code
+TJ,Tajikistan,1,Country / geographic code
+TO,Tonga,1,Country / geographic code
+UM,United States Minor Outlying Islands,1,Territory/area
+YE,Yemen,1,Country / geographic code
