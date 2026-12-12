@@ -1,0 +1,23 @@
+name: rename-deck
+on:
+  push:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the original deck filename
+        run: |
+          set -e
+          cd Presentation
+          if [ -f "3-Medication Safety.pptx" ]; then
+            git mv "3-Medication Safety.pptx" "Medication Safety.pptx"
+            git config user.name "depigraduationteam"
+            git config user.email "depigraduationteam@users.noreply.github.com"
+            git commit -m "Restore the original deck filename"
+            git push
+          else
+            echo "nothing to rename"
+          fi
