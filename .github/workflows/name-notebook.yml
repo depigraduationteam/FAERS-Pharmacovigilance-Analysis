@@ -1,0 +1,27 @@
+name: name-notebook
+on:
+  push:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the notebook filename
+        run: |
+          set -e
+          cd ML
+          shopt -s nullglob
+          files=( [0-9]*-Fares.ipynb )
+          if [ ${#files[@]} -ne 1 ]; then
+            echo "expected exactly one staged notebook, found ${#files[@]}"
+            exit 1
+          fi
+          git mv "${files[0]}" "Fares.ipynb"
+          cd ..
+          git rm -q .github/workflows/rename-data-archive.yml
+          git config user.name "depigraduationteam"
+          git config user.email "depigraduationteam@users.noreply.github.com"
+          git commit -m "Restore the notebook filename"
+          git push
