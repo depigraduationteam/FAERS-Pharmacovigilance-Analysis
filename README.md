@@ -1,14 +1,14 @@
-## Web Application
+## Live Application
 
 The browser version of the project: the six dashboard pages, plus a demonstration of the risk scoring on the site's placeholder scorer.
 
-👉 **[Web Application](https://pharmasafe-ten.vercel.app/)**
+👉 **[Live Application](https://pharmasafe-ten.vercel.app/)**
 
-## Live Application
+## Live Dashboard
 
 Open the interactive Power BI report in the browser:
 
-👉 **[Live Application](https://app.powerbi.com/view?r=eyJrIjoiNWI5NjkyNjctYWVhNS00MDQ2LTk5N2UtMDM1YjRhZTY4YmIzIiwidCI6IjQyZWRkNTUxLTA0M2EtNGEwMS04NGNiLTZkYWEzZjMxMTRhNyJ9)**
+👉 **[Live Dashboard](https://app.powerbi.com/view?r=eyJrIjoiNWI5NjkyNjctYWVhNS00MDQ2LTk5N2UtMDM1YjRhZTY4YmIzIiwidCI6IjQyZWRkNTUxLTA0M2EtNGEwMS04NGNiLTZkYWEzZjMxMTRhNyJ9)**
 
 ## 🎥 Dashboard Demo Video
 
