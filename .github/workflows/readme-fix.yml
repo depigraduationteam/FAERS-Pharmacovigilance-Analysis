@@ -1,0 +1,20 @@
+name: readme-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/readme-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write README
+        run: |
+          echo 'IyMgV2ViIEFwcGxpY2F0aW9uCgpUaGUgYnJvd3NlciB2ZXJzaW9uIG9mIHRoZSBwcm9qZWN0OiB0aGUgc2l4IGRhc2hib2FyZCBwYWdlcywgcGx1cyBhIGRlbW9uc3RyYXRpb24gb2YgdGhlIHJpc2sgc2NvcmluZyBvbiB0aGUgc2l0ZSdzIHBsYWNlaG9sZGVyIHNjb3Jlci4KCvCfkYkgKipbV2ViIEFwcGxpY2F0aW9uXShodHRwczovL3BoYXJtYXNhZmUtdGVuLnZlcmNlbC5hcHAvKSoqCgojIyBMaXZlIEFwcGxpY2F0aW9uCgpPcGVuIHRoZSBpbnRlcmFjdGl2ZSBQb3dlciBCSSByZXBvcnQgaW4gdGhlIGJyb3dzZXI6Cgrwn5GJICoqW0xpdmUgQXBwbGljYXRpb25dKGh0dHBzOi8vYXBwLnBvd2VyYmkuY29tL3ZpZXc/cj1leUpySWpvaU5XSTVOamt5TmpjdFlXVmhOUzAwTURRMkxUazVOMlV0TURNMVlqUmhaVFk0WW1Jeklpd2lkQ0k2SWpReVpXUmtOVFV4TFRBME0yRXROR0V3TVMwNE5HTmlMVFprWVdFelpqTXhNVFJoTnlKOSkqKgoKIyMg8J+OpSBEYXNoYm9hcmQgRGVtbyBWaWRlbwoKV2F0Y2ggdGhlIGZ1bGwgd2Fsa3Rocm91Z2ggb2YgdGhlIGludGVyYWN0aXZlIFBvd2VyIEJJIGRhc2hib2FyZCBhbmQga2V5IGluc2lnaHRzOgoK8J+RiSAqKltXYXRjaCB0aGUgRGFzaGJvYXJkIERlbW8gVmlkZW9dKGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS9maWxlL2QvMUJobHAzOGloaXdDSk1oeHMzRnhNQkJoQ25HYUQxZXM5L3ZpZXc/dXNwPXNoYXJpbmcpKioKCiMjIE1vZGVsIE5vdGVib29rCgpUaGUgbW9kZWwgc291cmNlIGNvZGU6IGRhdGEgcHJlcGFyYXRpb24sIHRoZSBMaWdodEdCTSBtb2RlbHMsIHZhbGlkYXRpb24gYW5kIHRoZSBjaGFydHMuCgrwn5GJICoqW09wZW4gdGhlIE1vZGVsIE5vdGVib29rIGluIENvbGFiXShodHRwczovL2NvbGFiLnJlc2VhcmNoLmdvb2dsZS5jb20vZHJpdmUvMWU1enlnbjZpSWM1N3lhc1IxdlpuLWNFdnVGZ1dmMVUwP3VzcD1zaGFyaW5nKSoqCg==' | base64 -d > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "Set README to the reviewed content"
+          git push
