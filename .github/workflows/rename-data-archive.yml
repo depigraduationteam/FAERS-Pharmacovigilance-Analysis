@@ -1,0 +1,52 @@
+name: rename-data-archive
+on:
+  push:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the archive with the new entry name
+        run: |
+          set -e
+          python3 - <<'PY'
+          import struct, zlib
+          src = 'Data/faers_clean.zip'
+          dst = 'Data/faers.zip'
+          data = open(src, 'rb').read()
+          (sig, ver, flags, method, t, d, crc0, csize0, usize0, fnlen, extralen) = struct.unpack('<IHHHHHIIIHH', data[:30])
+          extra = data[30 + fnlen:30 + fnlen + extralen]
+          raw_start = 30 + fnlen + extralen
+          eocd = data.rfind(b'PK\x05\x06')
+          (sig2, disk, cddisk, nrec, nrec2, cdsize, cdoff, clen) = struct.unpack('<IHHHHIIH', data[eocd:eocd + 22])
+          cd = data[cdoff:cdoff + cdsize]
+          (csig, cvm, cvn, cflags, cmethod, ct, cdt, ccrc, ccsize, cusize, cfnlen, cextralen, ccomlen, cdisk, cintattr, cextattr, coff) = struct.unpack('<IHHHHHHIIIHHHHHII', cd[:46])
+          cextra = cd[46 + cfnlen:46 + cfnlen + cextralen]
+          ccomment = cd[46 + cfnlen + cextralen:46 + cfnlen + cextralen + ccomlen]
+          raw = data[raw_start:raw_start + ccsize]
+          assert len(raw) == ccsize
+          dec = zlib.decompressobj(-15)
+          body = dec.decompress(raw) + dec.flush()
+          assert len(body) == cusize and zlib.crc32(body) == ccrc
+          newname = b'faers.txt'
+          flags2 = flags & ~0x0008
+          out = bytearray()
+          out += struct.pack('<IHHHHHIIIHH', sig, ver, flags2, cmethod, ct, cdt, ccrc, ccsize, cusize, len(newname), len(cextra))
+          out += newname + cextra + raw
+          new_cdoff = len(out)
+          out += struct.pack('<IHHHHHHIIIHHHHHII', csig, cvm, cvn, cflags, cmethod, ct, cdt, ccrc, ccsize, cusize, len(newname), len(cextra), len(ccomment), cdisk, cintattr, cextattr, 0)
+          out += newname + cextra + ccomment
+          cdsize_new = len(out) - new_cdoff
+          out += struct.pack('<IHHHHIIH', 0x06054b50, 0, 0, 1, 1, cdsize_new, new_cdoff, 0)
+          open(dst, 'wb').write(bytes(out))
+          print('wrote', dst, len(out))
+          PY
+          unzip -v Data/faers.zip
+          git rm -q Data/faers_clean.zip
+          git add Data/faers.zip
+          git config user.name "depigraduationteam"
+          git config user.email "depigraduationteam@users.noreply.github.com"
+          git commit -m "Rename data archive to faers.zip with faers.txt inside"
+          git push
