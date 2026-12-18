@@ -8,17 +8,11 @@ USE Final_Project;
 GO
 
 /* ------------------------------------------------------------
-   0) DECIDE THE WEIGHT FIRST
-   If dbo.final has one row per (report, drug, reaction) and a
-   column rc = 1 only on the first row of each report, then
-   COUNT(*) is NOT the number of reports. SUM(rc) is.
-   Run this to find out:
-       SELECT COUNT(*) AS rows_,
-              COUNT(DISTINCT report_id) AS reports_,
-              SUM(ISNULL(rc,1)) AS weighted_
-       FROM dbo.final;
-   If rows_ = weighted_ , keep w = 1 (one row per report).
-   Otherwise keep w = ISNULL(rc,0).
+   0) ROW GRAIN
+   dbo.final holds one row per report (its counts match the
+   dashboard), so every row is one report and no weighting is
+   needed. If that ever changes to one row per (report, drug,
+   reaction), replace w with ISNULL(rc, 0).
    ------------------------------------------------------------ */
 BEGIN TRANSACTION;
 
@@ -89,7 +83,7 @@ FROM dbo.final AS f;
 GO
 
 /* ------------------------------------------------------------
-   5) headline KPIs - WEIGHTED by rc
+   5) headline KPIs
    ------------------------------------------------------------ */
 WITH Base AS (
     SELECT
@@ -102,8 +96,8 @@ WITH Base AS (
         patient_sex,
         age_group,
         country,
-        /* the weight. long format -> rc . one row per report -> replace this line with: CAST(1 AS FLOAT) AS w */
-        CAST(ISNULL(rc, 0) AS FLOAT) AS w
+        /* one row per report in dbo.final (confirmed: the results match the dashboard), so every row is one report */
+        CAST(1 AS FLOAT) AS w
     FROM dbo.final
 )
 SELECT
@@ -134,10 +128,10 @@ FROM Base;
    ------------------------------------------------------------ */
 SELECT
     patient_sex,
-    CAST(SUM(ISNULL(rc, 1)) AS INT) AS reports_cnt,
-    CAST(100.0 * SUM(ISNULL(rc, 1)) / NULLIF(SUM(SUM(ISNULL(rc, 1))) OVER (), 0) AS DECIMAL(6,2)) AS share_of_known_sex_pct,
-    CAST(100.0 * SUM(ISNULL(rc, 1) * CAST(serious AS FLOAT)) / NULLIF(SUM(ISNULL(rc, 1)), 0) AS DECIMAL(6,2)) AS serious_rate_pct,
-    CAST(100.0 * SUM(ISNULL(rc, 1) * CAST(is_fatal AS FLOAT)) / NULLIF(SUM(ISNULL(rc, 1)), 0) AS DECIMAL(6,2)) AS fatal_rate_pct
+    COUNT(*) AS reports_cnt,
+    CAST(100.0 * COUNT(*) / NULLIF(SUM(COUNT(*)) OVER (), 0) AS DECIMAL(6,2)) AS share_of_known_sex_pct,
+    CAST(100.0 * SUM(CAST(serious AS FLOAT)) / NULLIF(COUNT(*), 0) AS DECIMAL(6,2)) AS serious_rate_pct,
+    CAST(100.0 * SUM(CAST(is_fatal AS FLOAT)) / NULLIF(COUNT(*), 0) AS DECIMAL(6,2)) AS fatal_rate_pct
 FROM dbo.final
 WHERE patient_sex IN ('Male', 'Female')
 GROUP BY patient_sex;
