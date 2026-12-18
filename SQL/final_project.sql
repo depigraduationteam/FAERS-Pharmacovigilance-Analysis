@@ -1,27 +1,12 @@
-/* ============================================================
-   FAERS / PharmaSafe - corrected version of final(1).sql
-   Tested logic, not executed against your DB.
-   Change ONE thing if needed: the weight expression (see 0).
-   ============================================================ */
-
 USE Final_Project;
 GO
 
-/* ------------------------------------------------------------
-   0) ROW GRAIN
-   dbo.final holds one row per report (its counts match the
-   dashboard), so every row is one report and no weighting is
-   needed. If that ever changes to one row per (report, drug,
-   reaction), replace w with ISNULL(rc, 0).
-   ------------------------------------------------------------ */
 BEGIN TRANSACTION;
 
-/* 1) remove invalid rows */
 DELETE FROM dbo.final
 WHERE report_id IS NULL
    OR ISNULL(num_reactions, 0) > 20;
 
-/* 2) trim / fill text columns */
 UPDATE dbo.final
 SET
     quarter             = NULLIF(TRIM(quarter), ''),
@@ -39,7 +24,6 @@ SET
     patient_sex         = COALESCE(NULLIF(TRIM(patient_sex), ''), 'Unknown'),
     country             = COALESCE(NULLIF(TRIM(country), ''), 'Unknown');
 
-/* 3) 0/1 flags */
 UPDATE dbo.final
 SET
     serious           = ISNULL(serious, 0),
@@ -54,12 +38,6 @@ SET
 COMMIT TRANSACTION;
 GO
 
-/* ------------------------------------------------------------
-   4) derived columns - as a VIEW, not a throwaway SELECT.
-      The old script ran a SELECT and threw the result away,
-      so Manufacturer_Main / Pharm_Class_Main never existed
-      for Tableau or Power BI to use.
-   ------------------------------------------------------------ */
 CREATE OR ALTER VIEW dbo.v_final AS
 SELECT
     f.*,
@@ -82,9 +60,6 @@ SELECT
 FROM dbo.final AS f;
 GO
 
-/* ------------------------------------------------------------
-   5) headline KPIs
-   ------------------------------------------------------------ */
 WITH Base AS (
     SELECT
         CAST(serious AS INT)         AS serious,
@@ -96,7 +71,7 @@ WITH Base AS (
         patient_sex,
         age_group,
         country,
-        /* one row per report in dbo.final (confirmed: the results match the dashboard), so every row is one report */
+
         CAST(1 AS FLOAT) AS w
     FROM dbo.final
 )
@@ -113,7 +88,6 @@ SELECT
     CAST(100.0 * SUM(w * CASE WHEN serious = 0 THEN 1 ELSE 0 END)
                                               / NULLIF(SUM(w), 0) AS DECIMAL(5,2)) AS non_serious_pct,
 
-    /* polypharmacy: serious rate INSIDE the 6+ drug group */
     CAST(100.0 * SUM(w * CASE WHEN num_drugs >= 6 AND serious = 1 THEN 1 ELSE 0 END)
          / NULLIF(SUM(w * CASE WHEN num_drugs >= 6 THEN 1 ELSE 0 END), 0) AS DECIMAL(5,2)) AS poly_serious_rate_pct,
 
@@ -123,9 +97,6 @@ SELECT
          / NULLIF(SUM(w), 0) AS DECIMAL(5,2)) AS unknown_demo_rate_pct
 FROM Base;
 
-/* ------------------------------------------------------------
-   6) sex split - labelled as share of KNOWN sex
-   ------------------------------------------------------------ */
 SELECT
     patient_sex,
     COUNT(*) AS reports_cnt,
